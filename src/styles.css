@@ -1,0 +1,626 @@
+:root {
+  --bg-deep: #0f291e;
+  --bg-mid: #163a2b;
+  --paper: #f7f2df;
+  --paper-elevated: #fcf9ee;
+  --paper-muted: #ebe3c8;
+  --ink: #142e22;
+  --ink-soft: #425e50;
+  --ink-faint: #6c8577;
+  --emerald: #1f6b48;
+  --emerald-hover: #185639;
+  --emerald-bright: #37b87c;
+  --gold: #c69635;
+  --gold-soft: rgba(198, 150, 53, 0.16);
+  --border-ink: rgba(20, 46, 34, 0.18);
+  --border-strong: #1e4d37;
+  --danger: #b43c2f;
+  --danger-bg: rgba(180, 60, 47, 0.1);
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: var(--bg-deep);
+  background-image:
+    radial-gradient(circle at 20% 12%, rgba(55, 184, 124, 0.14), transparent 45%),
+    radial-gradient(circle at 82% 85%, rgba(198, 150, 53, 0.12), transparent 48%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(247, 242, 223, 0.025) 0px,
+      rgba(247, 242, 223, 0.025) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+  color: var(--paper);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.app-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+}
+
+/* Topbar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 18px;
+  background: rgba(22, 58, 43, 0.78);
+  border: 1px solid rgba(247, 242, 223, 0.14);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  object-fit: cover;
+  background: var(--paper);
+}
+
+.brand-title {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+  line-height: 1.1;
+}
+
+.brand-sub {
+  font-size: 0.76rem;
+  color: rgba(247, 242, 223, 0.72);
+  margin-top: 2px;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.network-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: rgba(247, 242, 223, 0.09);
+  border: 1px solid rgba(247, 242, 223, 0.18);
+  color: var(--paper);
+}
+
+.network-pill.switchable {
+  cursor: pointer;
+  border-color: rgba(198, 150, 53, 0.55);
+  background: rgba(198, 150, 53, 0.16);
+  transition: background 0.15s ease;
+}
+
+.network-pill.switchable:hover {
+  background: rgba(198, 150, 53, 0.26);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--emerald-bright);
+  box-shadow: 0 0 8px rgba(55, 184, 124, 0.8);
+}
+
+.dot.warn {
+  background: #f0b429;
+  box-shadow: 0 0 8px rgba(240, 180, 41, 0.7);
+}
+
+.wallet-btn {
+  appearance: none;
+  border: 2px solid var(--paper);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 9px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.wallet-btn:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.wallet-btn.connected {
+  background: rgba(247, 242, 223, 0.12);
+  color: var(--paper);
+  border-color: rgba(247, 242, 223, 0.3);
+}
+
+.wallet-btn.connected:hover {
+  background: rgba(247, 242, 223, 0.2);
+}
+
+/* Main Grid */
+.main-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1.12fr 0.98fr;
+  gap: 28px;
+  align-items: start;
+}
+
+@media (max-width: 920px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Left Showcase Column */
+.showcase-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.headline-group h1 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(2rem, 3.6vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.08;
+  margin: 0 0 10px;
+  letter-spacing: -0.025em;
+  color: var(--paper);
+}
+
+.headline-accent {
+  color: #8bf0be;
+}
+
+.headline-group p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: rgba(247, 242, 223, 0.8);
+}
+
+.bill-stage {
+  position: relative;
+  padding: 14px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(247, 242, 223, 0.1), rgba(15, 41, 30, 0.55));
+  border: 1px solid rgba(247, 242, 223, 0.18);
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.bill-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 12px 26px rgba(6, 20, 14, 0.45);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bill-stage:hover .bill-image {
+  transform: scale(1.014) rotate(-0.4deg);
+}
+
+.spec-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.spec-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: rgba(247, 242, 223, 0.08);
+  border: 1px solid rgba(247, 242, 223, 0.15);
+  font-size: 0.8rem;
+  color: rgba(247, 242, 223, 0.9);
+}
+
+.spec-chip strong {
+  color: #9df3c8;
+  font-weight: 700;
+}
+
+/* Stats Strip */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.stat-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(22, 58, 43, 0.72);
+  border: 1px solid rgba(247, 242, 223, 0.14);
+}
+
+.stat-label {
+  font-size: 0.76rem;
+  color: rgba(247, 242, 223, 0.66);
+  margin-bottom: 5px;
+}
+
+.stat-value {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--paper);
+  word-break: break-all;
+}
+
+.stat-unit {
+  font-size: 0.82rem;
+  color: #8bf0be;
+  margin-left: 5px;
+}
+
+/* Right Mint/Redeem Banknote Card */
+.mint-card {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: var(--radius-lg);
+  border: 3px solid var(--border-strong);
+  box-shadow:
+    0 24px 52px rgba(0, 0, 0, 0.42),
+    0 0 0 1px rgba(247, 242, 223, 0.25);
+  padding: 22px;
+  position: relative;
+}
+
+.mint-card-inner {
+  border: 1.5px dashed rgba(30, 77, 55, 0.34);
+  border-radius: 14px;
+  padding: 18px;
+  background: var(--paper-elevated);
+}
+
+.mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: var(--paper-muted);
+  padding: 5px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+.mode-tab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 10px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.mode-tab.active {
+  background: var(--emerald);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(31, 107, 72, 0.28);
+}
+
+/* Input Box */
+.field-box {
+  background: var(--paper);
+  border: 1.5px solid var(--border-ink);
+  border-radius: 14px;
+  padding: 14px 16px;
+  transition: border-color 0.15s ease;
+}
+
+.field-box:focus-within {
+  border-color: var(--emerald);
+}
+
+.field-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+
+.field-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.amount-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--ink);
+  outline: none;
+  padding: 0;
+}
+
+.amount-input::placeholder {
+  color: rgba(20, 46, 34, 0.28);
+}
+
+.token-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--paper-muted);
+  border: 1px solid var(--border-ink);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.token-badge img {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.preset-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.preset-btn {
+  appearance: none;
+  border: 1px solid var(--border-ink);
+  background: var(--paper-elevated);
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.preset-btn:hover {
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+.rate-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 12px 0;
+  position: relative;
+}
+
+.rate-pill {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: #7c5912;
+  border: 1px solid rgba(198, 150, 53, 0.35);
+}
+
+.receive-box {
+  background: rgba(31, 107, 72, 0.06);
+  border: 1.5px solid rgba(31, 107, 72, 0.22);
+  border-radius: 14px;
+  padding: 13px 16px;
+  margin-bottom: 16px;
+}
+
+.receive-value {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--emerald);
+}
+
+.primary-btn {
+  width: 100%;
+  appearance: none;
+  border: 2px solid var(--ink);
+  background: var(--emerald);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 14px 18px;
+  border-radius: 13px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+}
+
+.primary-btn:hover:not(:disabled) {
+  background: var(--emerald-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 var(--ink);
+}
+
+.primary-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.primary-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.secondary-btn {
+  appearance: none;
+  border: 1.5px solid var(--border-strong);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.secondary-btn:hover:not(:disabled) {
+  background: var(--paper-muted);
+}
+
+.secondary-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Contract Config Box */
+.contract-panel {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-ink);
+  font-size: 0.8rem;
+}
+
+.contract-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.contract-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.link-btn {
+  appearance: none;
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--emerald);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.contract-input-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.contract-input {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border-ink);
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 0.78rem;
+  outline: none;
+}
+
+.contract-input:focus {
+  border-color: var(--emerald);
+}
+
+.deploy-callout {
+  background: rgba(198, 150, 53, 0.14);
+  border: 1.5px solid rgba(198, 150, 53, 0.45);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 14px;
+  font-size: 0.82rem;
+  color: #5c4008;
+}
+
+.deploy-callout p {
+  margin: 0 0 10px;
+  line-height: 1.45;
+}
+
+/* Status Banner */
+.status-banner {
+  margin-top: 14px;
+  padding: 11px 13px;
+  border-radius: 11px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.status-banner.success {
+  background: rgba(31, 107, 72, 0.12);
+  border: 1px solid rgba(31, 107, 72, 0.35);
+  color: #134a30;
+}
+
+.status-banner.error {
+  background: var(--danger-bg);
+  border: 1px solid rgba(180, 60, 47, 0.35);
+  color: var(--danger);
+}
+
+.status-banner a {
+  color: inherit;
+  font-weight: 700;
+}

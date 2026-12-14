@@ -1,0 +1,17 @@
+{
+  "contractName": "MemeUSD",
+  "name": "MemeUSD",
+  "symbol": "MUSD",
+  "decimals": 18,
+  "address": "0x97014FbD16068717BBa0C653768b36D108e9a5aF",
+  "codeHash": "0x4eb81d063b68e39f033d00a3d5994954192e4962516f5fd7badad37dc6642162",
+  "chainId": 1213,
+  "network": "Popcateum",
+  "rpcUrl": "https://dataseed.popcateum.org",
+  "engine": "foundry",
+  "deployer": "0x90909AFd63cEa927f80E72DFA6921CE391599302",
+  "txHash": "0x5164dcd4ced774e190ef705913ce9d74272b07dc2353ca2d46ec1fa866bc22a8",
+  "blockNumber": 9170619,
+  "gasUsed": "1191730",
+  "deployedAt": "2026-12-14T11:11:12.534Z"
+}

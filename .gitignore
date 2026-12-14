@@ -1,0 +1,8 @@
+node_modules/
+dist/
+artifacts/
+out/
+cache/
+broadcast/
+.env
+.DS_Store

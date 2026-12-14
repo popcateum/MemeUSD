@@ -1,0 +1,44 @@
+{
+  "name": "memeusd",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MemeUSD (MUSD) - 1:1 Native-Backed OpenZeppelin ERC20 Token & Minting Web App",
+  "scripts": {
+    "compile": "node scripts/compile.mjs",
+    "test": "npm run compile && npm run test:foundry && node --test test/*.test.mjs",
+    "test:foundry": "forge test --offline",
+    "deploy": "npm run compile && node scripts/deploy.mjs",
+    "deploy:viem": "npm run compile && node scripts/deploy-viem.mjs",
+    "deploy:viem:local": "npm run compile && node scripts/deploy-viem.mjs --network local",
+    "deploy:viem:popcateum": "npm run compile && node scripts/deploy-viem.mjs --network popcateum",
+    "deploy:foundry": "npm run compile && node scripts/deploy-foundry.mjs",
+    "deploy:foundry:browser": "npm run compile && node scripts/deploy-foundry.mjs --network popcateum --browser",
+    "deploy:foundry:browser:local": "npm run compile && node scripts/deploy-foundry.mjs --network local --browser",
+    "deploy:foundry:local": "npm run compile && node scripts/deploy-foundry.mjs --network local",
+    "deploy:foundry:popcateum": "npm run compile && node scripts/deploy-foundry.mjs --network popcateum",
+    "deploy:local": "npm run deploy:viem:local",
+    "deploy:popcateum": "npm run deploy:viem:popcateum",
+    "dev": "vite",
+    "build": "npm run compile && tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "5.0.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "viem": "^2.23.0"
+  },
+  "devDependencies": {
+    "@foundry-rs/anvil": "^1.7.1",
+    "@foundry-rs/cast": "^1.7.1",
+    "@foundry-rs/forge": "^1.7.1",
+    "@types/node": "^22.13.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "solc": "^0.8.28",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0"
+  }
+}
