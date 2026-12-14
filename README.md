@@ -17,6 +17,7 @@
 | **Redeem Rule** | Burn `1 MUSD` → Withdraw `1` native token (`withdraw()`, `withdrawTo()`) |
 | **Target Network** | Popcateum Mainnet (`Chain ID: 1213`, Native Token: `POP`, RPC: `https://dataseed.popcateum.org`) |
 | **Contract Address** | `0x97014FbD16068717BBa0C653768b36D108e9a5aF` ([View on PopcatScan](https://popcatscan.popcateum.org/address/0x97014FbD16068717BBa0C653768b36D108e9a5aF)) |
+| **Web App** | [https://musd.popcateum.org](https://musd.popcateum.org) |
 
 ## Project Structure
 
@@ -47,13 +48,13 @@ npm run dev
 npm run build
 ```
 
-## GitHub Pages Deployment
+## GitHub Pages Deployment (`musd.popcateum.org`)
 
-Automatic deployment to GitHub Pages (`https://popcateum.github.io/MemeUSD/`) is configured via `.github/workflows/deploy-pages.yml`:
+Automatic deployment to GitHub Pages with custom domain `musd.popcateum.org` (`public/CNAME`) is configured via `.github/workflows/deploy-pages.yml`:
 
-1. In the GitHub repository, navigate to **Settings → Pages → Build and deployment**.
-2. Set **Source** to **GitHub Actions**.
-3. Pushing to the `main` branch (or clicking **Run workflow** in the **Actions** tab) builds `./dist` and publishes the web app automatically.
+1. Configure a DNS `CNAME` record for `musd.popcateum.org` pointing to `popcateum.github.io`.
+2. In the GitHub repository, navigate to **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**, and set **Custom domain** to `musd.popcateum.org` (enable **Enforce HTTPS**).
+3. Pushing to the `main` branch (or clicking **Run workflow** in the **Actions** tab) builds `./dist` (including `CNAME`) and publishes the web app to `https://musd.popcateum.org`.
 
 ## Contract Deployment
 
