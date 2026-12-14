@@ -54,6 +54,10 @@ function shortenAddress(addr: string): string {
   return `${addr.slice(0, 6)}...${addr.slice(-4)}`;
 }
 
+function assetUrl(filename: string): string {
+  return `${import.meta.env.BASE_URL}${filename}`;
+}
+
 function formatDisplayAmount(wei: bigint, maxDecimals = 4): string {
   const raw = formatEther(wei);
   const [whole, frac = ""] = raw.split(".");
@@ -391,7 +395,7 @@ export function App() {
             address: contractAddress,
             symbol: "MUSD",
             decimals: 18,
-            image: `${window.location.origin}/musd-seal.png`,
+            image: new URL(assetUrl("musd-seal.png"), window.location.href).href,
           },
         },
       });
@@ -428,7 +432,7 @@ export function App() {
       <header className="topbar">
         <div className="brand">
           <img
-            src="/memeusd-icon.png"
+            src={assetUrl("memeusd-icon.png")}
             alt="MemeUSD Popcat"
             className="brand-avatar"
           />
@@ -487,7 +491,7 @@ export function App() {
 
           <div className="bill-stage">
             <img
-              src="/memeusd-bill.png"
+              src={assetUrl("memeusd-bill.png")}
               alt="MemeUSD 1 Dollar Popcat Cartoon Bill"
               className="bill-image"
             />
@@ -625,7 +629,7 @@ export function App() {
                 />
                 <span className="token-badge">
                   {inputSymbol === "MUSD" && (
-                    <img src="/musd-seal.png" alt="MUSD" />
+                    <img src={assetUrl("musd-seal.png")} alt="MUSD" />
                   )}
                   {inputSymbol}
                 </span>
@@ -674,7 +678,7 @@ export function App() {
                 </span>
                 <span className="token-badge">
                   {outputSymbol === "MUSD" && (
-                    <img src="/musd-seal.png" alt="MUSD" />
+                    <img src={assetUrl("musd-seal.png")} alt="MUSD" />
                   )}
                   {outputSymbol}
                 </span>

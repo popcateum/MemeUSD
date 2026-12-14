@@ -47,6 +47,14 @@ npm run dev
 npm run build
 ```
 
+## GitHub Pages Deployment
+
+Automatic deployment to GitHub Pages (`https://popcateum.github.io/MemeUSD/`) is configured via `.github/workflows/deploy-pages.yml`:
+
+1. In the GitHub repository, navigate to **Settings → Pages → Build and deployment**.
+2. Set **Source** to **GitHub Actions**.
+3. Pushing to the `main` branch (or clicking **Run workflow** in the **Actions** tab) builds `./dist` and publishes the web app automatically.
+
 ## Contract Deployment
 
 Both deployment engines compile with `evm_version = "london"` for full Popcateum Mainnet compatibility and automatically update `deployments/<chainId>.json` as well as `src/contracts/deployments.json` for the web frontend.
