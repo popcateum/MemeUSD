@@ -6,6 +6,7 @@
   "description": "MemeUSD (MUSD) - 1:1 Native-Backed OpenZeppelin ERC20 Token & Minting Web App",
   "scripts": {
     "compile": "node scripts/compile.mjs",
+    "verify:input": "node scripts/verify-input.mjs",
     "test": "npm run compile && npm run test:foundry && node --test test/*.test.mjs",
     "test:foundry": "forge test --offline",
     "deploy": "npm run compile && node scripts/deploy.mjs",
